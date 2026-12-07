@@ -70,15 +70,11 @@
   .intro.vervolg { margin-top: 20px; }
   .beloften { list-style: none; margin: 12px 0 0; padding: 0; font-size: 20px; line-height: 1.5; }
   .beloften li { display: flex; align-items: flex-start; margin-top: 10px; }  /* bol even hoog als de regel: staat zo midden op de eerste regel */
-  .contact { margin-top: 40px; }
-  .contact h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
-  .contact ul { list-style: none; margin: 0; padding: 0; }
-  .contact li { display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 1.6; }
-  .contact li.naam { gap: 0; }
-  .contact img { width: 20px; height: 20px; flex: none; }
   a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
   a:hover, a:focus-visible { border-bottom-color: var(--obsession-orange); outline: none; }
-  footer { position: relative; z-index: 1; font-size: 13px; }
+  footer { position: relative; z-index: 1; font-size: 16px; }
+  footer p { margin: 0; }
+  footer .middenpunt { color: var(--obsession-orange); padding: 0 0.35em; }
   .hoek {
     position: absolute;
     right: 0;
@@ -105,9 +101,9 @@
     .intro { margin-top: 40px; font-size: 16px; }
     .intro.vervolg { margin-top: 16px; }
     .beloften { font-size: 16px; }
-    .contact { margin-top: 32px; }
-    .contact li { font-size: 16px; }
-    .contact img { width: 16px; height: 16px; }
+    footer { font-size: 13px; }
+    .voet-scheiding { display: none; }
+    .voet-mail { display: table; margin-top: 4px; }
     .hoek { width: 150px; }
   }
   @media (max-width: 380px) {
@@ -146,18 +142,11 @@
       <li><span class="nummerbol" aria-hidden="true">2</span>sneller een sterke tekst</li>
       <li><span class="nummerbol" aria-hidden="true">3</span>minder inspanning van jou</li>
     </ol>
-
-    <section class="contact" aria-labelledby="contactkop">
-      <h2 id="contactkop">contact</h2>
-      <ul>
-        <li><img src="assets/mail.png" alt=""><a href="mailto:aanbestedingen@8wai.nl">aanbestedingen@8WAI.nl</a></li>
-      </ul>
-    </section>
   </main>
 
   <footer>
-    <!-- Na de KvK-inschrijving wordt dit: 8WAI B.V. · KvK … · Amsterdam -->
-    <p style="margin:0">8WAI · Amsterdam</p>
+    <!-- Na de KvK-inschrijving wordt het begin: 8WAI B.V. · KvK … · Amsterdam -->
+    <p>8WAI<span class="middenpunt">·</span>Amsterdam<span class="middenpunt voet-scheiding">·</span><a class="voet-mail" href="mailto:aanbestedingen@8wai.nl">aanbestedingen@8WAI.nl</a></p>
   </footer>
 
   <img class="hoek" src="assets/hoekstrepen.svg" width="228" height="169" alt="">
