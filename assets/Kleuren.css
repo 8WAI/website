@@ -1,0 +1,65 @@
+/* 8WAI huisstijl 1.12 · gemaakt uit _Bron/merk.json · niet met de hand aanpassen */
+:root {
+  --intelligence-blue: #0A3556;
+  --obsession-orange: #FF6A00;
+  --warm-ivory: #FFF5E8;
+  --wit: #FFFFFF;
+  --kadergrijs: #C2C5C6;
+  --logolijn-op-licht: #929A9D;
+  --logolijn-op-donker: #AAC1CD;
+  --zwart: #000000;
+  --oranje-tint-20: #FFE1CC;
+  --font-merk: "Manrope", Arial, sans-serif;
+  --punt-maat: max(0.28em, 5px);
+}
+
+/* De ronde oranje punt. Zet <span class="merkpunt"></span> direct achter het laatste woord, zonder spatie.
+   Alleen achter de titel van een omslag of voorblad en in het portaal achter het actieve menu-item
+   en achter nieuwe items. Niet achter hoofdstuktitels of merkstatements. Zie Regels.md. */
+.merkpunt {
+  display: inline-block;
+  width: var(--punt-maat);
+  height: var(--punt-maat);
+  margin-left: max(0.1em, 2px);
+  border-radius: 50%;
+  background: var(--obsession-orange);
+  vertical-align: baseline;
+}
+
+/* De punt achter een merkstatement: de gewone punt van de letter, in oranje.
+   eerst denken<span class="merkstatement-punt">.</span> */
+.merkstatement-punt { color: var(--obsession-orange); }
+
+/* Opsomming met de oranje punt als opsommingsteken: <ul class="merkopsomming">. */
+ul.merkopsomming { list-style: none; padding-left: 1.4em; }
+ul.merkopsomming > li::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.6em 0 -1em;
+  border-radius: 50%;
+  background: var(--obsession-orange);
+  vertical-align: middle;
+}
+
+/* De nummerbol (sinds 1.7): lichte bol in oranje 20% met een diepblauw cijfer.
+   Alleen bij echte nummering: inhoudsopgave, genummerde opsommingen, stappen in volgorde.
+   Nooit voor een kop of tussenkop. <span class="nummerbol">1</span> direct voor de tekst. */
+.nummerbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.846em;   /* 1,5 keer de tekst ernaast */
+  height: 1.846em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: var(--oranje-tint-20);
+  color: var(--intelligence-blue);
+  font-family: var(--font-merk);
+  font-weight: 600;
+  font-size: 0.8125em;                /* een trede kleiner (0,8 keer): 13 px naast 16 px */
+  line-height: 1;
+  vertical-align: middle;
+}

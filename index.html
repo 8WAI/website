@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8WAI · aanbestedingen · strategie · AI</title>
+<meta name="description" content="8WAI helpt organisaties om aanbestedingen te winnen. Met een eigen team van AI-agents: betere inschrijvingen, sneller een sterke tekst en minder inspanning van jou.">
+<meta name="theme-color" content="#0A3556">
+<link rel="canonical" href="https://www.8wai.nl/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.8wai.nl/">
+<meta property="og:title" content="8WAI · aanbestedingen · strategie · AI">
+<meta property="og:description" content="8WAI helpt organisaties om aanbestedingen te winnen.">
+<meta property="og:image" content="https://www.8wai.nl/assets/icoon-512.png">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icoon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/Kleuren.css">
+<style>
+  /* 8WAI website · huisstijl 1.12 · maten uit de letterschaal voor scherm (13, 16, 20, 25, 31, 39, 49, 61 px) */
+  @font-face {
+    font-family: "Manrope";
+    src: url("assets/Manrope.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--intelligence-blue);
+    color: var(--warm-ivory);
+    font-family: var(--font-merk);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .pagina {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 48px 96px 40px;
+    overflow: hidden;
+  }
+  header img { display: block; height: 40px; width: auto; }
+  main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1000px;
+    padding: 72px 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 61px;
+    font-weight: 300;
+    line-height: 1.15;
+  }
+  .wissel { white-space: nowrap; }
+  .onderregel { margin: 16px 0 0; font-size: 25px; font-weight: 400; }
+  .onderregel .middenpunt { color: var(--obsession-orange); padding: 0 0.35em; }
+  .intro { margin: 56px 0 0; max-width: 31em; font-size: 20px; line-height: 1.5; }
+  .intro.vervolg { margin-top: 20px; }
+  .beloften { list-style: none; margin: 12px 0 0; padding: 0; font-size: 20px; line-height: 1.5; }
+  .beloften li { display: flex; align-items: flex-start; margin-top: 10px; }  /* bol even hoog als de regel: staat zo midden op de eerste regel */
+  .contact { margin-top: 40px; }
+  .contact h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  .contact ul { list-style: none; margin: 0; padding: 0; }
+  .contact li { display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 1.6; }
+  .contact li.naam { gap: 0; }
+  .contact img { width: 20px; height: 20px; flex: none; }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover, a:focus-visible { border-bottom-color: var(--obsession-orange); outline: none; }
+  footer { position: relative; z-index: 1; font-size: 13px; }
+  .hoek {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(30vw, 420px);
+    height: auto;
+    pointer-events: none;
+  }
+  .verborgen {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  @media (max-width: 1200px) {
+    .pagina { padding: 40px 64px 32px; }
+    h1 { font-size: 49px; }
+  }
+  @media (max-width: 760px) {
+    .pagina { padding: 32px 24px 28px; }
+    header img { height: 32px; }
+    main { padding: 40px 0 96px; }
+    h1 { font-size: 39px; }
+    .wissel { display: block; }
+    .onderregel { font-size: 20px; }
+    .intro { margin-top: 40px; font-size: 16px; }
+    .intro.vervolg { margin-top: 16px; }
+    .beloften { font-size: 16px; }
+    .contact { margin-top: 32px; }
+    .contact li { font-size: 16px; }
+    .contact img { width: 16px; height: 16px; }
+    .hoek { width: 150px; }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 31px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "8WAI",
+  "url": "https://www.8wai.nl/",
+  "logo": "https://www.8wai.nl/assets/icoon-512.png",
+  "email": "aanbestedingen@8wai.nl",
+  "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" }
+}
+</script>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <img src="assets/logo.svg" width="136" height="31" alt="8WAI">
+  </header>
+
+  <main>
+    <h1>
+      <span class="verborgen">obsessie voor AI.</span>
+      <span aria-hidden="true">obsessie voor <span class="wissel">A<span id="typ">I</span><span class="merkstatement-punt">.</span></span></span>
+    </h1>
+    <p class="onderregel">aanbestedingen<span class="middenpunt">·</span>strategie<span class="middenpunt">·</span>AI</p>
+
+    <p class="intro">8WAI helpt organisaties om aanbestedingen te winnen. Bij een aanbesteding staat veel op het spel. Toch doe je het vaak naast je gewone werk. Dat kost tijd, energie en soms ook de nodige frustratie.</p>
+    <p class="intro vervolg">Met een eigen team van AI-agents beloven we drie dingen:</p>
+    <ol class="beloften">
+      <li><span class="nummerbol" aria-hidden="true">1</span>betere inschrijvingen</li>
+      <li><span class="nummerbol" aria-hidden="true">2</span>sneller een sterke tekst</li>
+      <li><span class="nummerbol" aria-hidden="true">3</span>minder inspanning van jou</li>
+    </ol>
+
+    <section class="contact" aria-labelledby="contactkop">
+      <h2 id="contactkop">contact</h2>
+      <ul>
+        <li><img src="assets/mail.png" alt=""><a href="mailto:aanbestedingen@8wai.nl">aanbestedingen@8WAI.nl</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <!-- Na de KvK-inschrijving wordt dit: 8WAI B.V. · KvK … · Amsterdam -->
+    <p style="margin:0">8WAI · Amsterdam</p>
+  </footer>
+
+  <img class="hoek" src="assets/hoekstrepen.svg" width="228" height="169" alt="">
+</div>
+
+<script>
+  // Obsessieconcept (Regels.md): 'obsessie voor A' blijft staan. Alleen de I of 'anbestedingen' verdwijnt
+  // en wordt opnieuw getypt, in een onregelmatig tempo alsof iemand het typt (wens van Daan, 7 december 2026).
+  // Elke formulering blijft vier tot vijf seconden staan. Geen cursor, geen flipanimatie.
+  (function () {
+    var typ = document.getElementById('typ');
+    var h1 = typ.closest('h1');
+    var woorden = ['I', 'anbestedingen'];
+    var i = 0;
+
+    // Vaste ruimte: de kop houdt de hoogte van de langste formulering, zodat er niets verspringt.
+    function reserveer() {
+      var nu = typ.textContent;
+      h1.style.minHeight = '';
+      typ.textContent = 'anbestedingen';
+      h1.style.minHeight = h1.offsetHeight + 'px';
+      typ.textContent = nu;
+    }
+    reserveer();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveer);
+    window.addEventListener('resize', reserveer);
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function wacht(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function tussen(a, b) { return a + Math.random() * (b - a); }
+
+    // Tijd tot de volgende toets: meestal vlot, soms trager, af en toe een korte aarzeling.
+    function toets() {
+      var t = 55 + Math.random() * Math.random() * 280;
+      if (Math.random() < 0.15) t += tussen(180, 450);
+      return t;
+    }
+
+    async function lus() {
+      for (;;) {
+        await wacht(tussen(4000, 5000));
+        // Wissen gaat als een ingedrukte backspace: eerst één letter, even wachten, dan snel achter elkaar.
+        var oud = woorden[i];
+        for (var n = oud.length - 1; n >= 0; n--) {
+          typ.textContent = oud.slice(0, n);
+          await wacht(n === oud.length - 1 ? tussen(250, 400) : tussen(30, 60));
+        }
+        await wacht(tussen(400, 900));
+        i = (i + 1) % woorden.length;
+        var nieuw = woorden[i];
+        for (var m = 1; m <= nieuw.length; m++) {
+          typ.textContent = nieuw.slice(0, m);
+          if (m < nieuw.length) await wacht(toets());
+        }
+      }
+    }
+    lus();
+  })();
+</script>
+</body>
+</html>
