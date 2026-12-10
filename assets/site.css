@@ -1,0 +1,308 @@
+/* 8WAI website · gedeelde stijl voor alle pagina's · huisstijl 1.14
+   Maten uit de letterschaal voor scherm: 13, 16, 20, 25, 31, 39, 49 en 61 px.
+   Kleuren, de oranje punt en de nummerbol komen uit Kleuren.css. */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/assets/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--intelligence-blue);
+  color: var(--intelligence-blue);
+  font-family: var(--font-merk);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+/* De voet staat altijd onderaan het scherm. Is een pagina korter dan het scherm, zoals Contact op een groot scherm,
+   dan wordt het laatste vlak hoger en blijft de voet klein. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { display: flex; flex-direction: column; flex: 1 0 auto; }
+main > section:last-child { flex-grow: 1; }
+/* Is het laatste vlak hoger dan de inhoud, zoals Contact op een groot scherm, dan zakt de inhoud een stukje mee. Van
+   de extra ruimte komt een kwart boven de kop en driekwart onder de inhoud. */
+.vlak.optisch-midden { display: flex; flex-direction: column; }
+.vlak.optisch-midden::before { content: ""; flex: 1 1 0; }
+.vlak.optisch-midden::after { content: ""; flex: 3 1 0; }
+
+/* Overal dezelfde linkerlijn */
+.binnen { width: 100%; max-width: 1440px; margin: 0 auto; padding-left: 96px; padding-right: 96px; }
+
+/* Vlakken: warm ivoor voor het merkverhaal, wit voor langere tekst, diepblauw voor kop en slot */
+.vlak { padding: 96px 0; }
+/* Een smal vlak voor een korte tussenstap, zoals de twee blokken na de stappen op aanpak: 56 px boven en onder, op de
+   telefoon 40 px. */
+.vlak.smal { padding: 56px 0; }
+.ivoor { background: var(--warm-ivory); }
+.wit { background: var(--wit); }
+.blauw { background: var(--intelligence-blue); color: var(--warm-ivory); }
+
+/* Naar de inhoud, voor wie met het toetsenbord werkt */
+.naar-inhoud {
+  position: absolute; left: 16px; top: -64px; z-index: 10;
+  padding: 8px 16px; background: var(--warm-ivory); color: var(--intelligence-blue);
+}
+.naar-inhoud:focus { top: 16px; }
+.verborgen {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Kop met logo en menu. De pagina waar je bent krijgt de oranje punt. */
+.kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 48px; padding-top: 48px; }
+.logo img { height: 40px; width: auto; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px 32px; list-style: none; padding: 0; font-size: 16px; }
+.menu a { display: inline-block; padding: 6px 0; color: var(--warm-ivory); text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-decoration-color: var(--obsession-orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.menu a[aria-current="page"]::after {
+  content: ""; display: inline-block; width: var(--punt-maat); height: var(--punt-maat);
+  margin-left: max(0.1em, 2px); border-radius: 50%; background: var(--obsession-orange);
+}
+
+/* Openingsvlak met het merkstatement. Laag gehouden, zodat je bij binnenkomst al het ivoren vlak ziet. */
+.held { position: relative; overflow: hidden; padding: 96px 0 136px; }
+.held .binnen { position: relative; z-index: 1; }
+h1 { font-size: 61px; font-weight: 300; line-height: 1.15; }
+.wissel { white-space: nowrap; }
+/* Pauzeknop voor de typanimatie op Home en Contact (WCAG 2.2.2). Linksonder in het openingsvlak, op de lijn van de
+   tekst. Het lijnicoon volgt het raster van de iconen op Contact (24 eenheden, lijn 2, ronde uiteinden), in warm
+   ivoor zoals de tekst en bij aanwijzen oranje. De knop is 40 px, het icoon 28 px. De cirkel staat precies op de
+   linkerkant van de tekst. */
+.held .binnen.pauzerij { position: absolute; left: 0; right: 0; bottom: 40px; }
+.pauzeknop { display: block; width: 40px; height: 40px; margin-left: -7px; padding: 6px; border: 0; border-radius: 50%; background: none; color: var(--warm-ivory); cursor: pointer; }
+.pauzeknop[hidden] { display: none; }
+.pauzeknop svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pauzeknop:hover { color: var(--obsession-orange); }
+.pauzeknop:focus-visible { outline: 2px solid var(--warm-ivory); outline-offset: 2px; }
+.pauzeknop .icoon-afspelen, .pauzeknop.gepauzeerd .icoon-pauze { display: none; }
+.pauzeknop.gepauzeerd .icoon-afspelen { display: block; }
+/* Contact: de kop wisselt net als op Home en heeft dezelfde pauzeknop. In het effen openingsvlak staat de cirkel
+   midden in de ruimte van 96 px onder de onderregel. Op een telefoon is die ruimte daarvoor ook 96 px in plaats van
+   56 px. */
+.held.effen.met-pauze { padding-bottom: 96px; }
+.held.effen .binnen.pauzerij { bottom: 28px; }
+.onderregel { margin-top: 16px; font-size: 25px; }
+/* Rond de middenpunt staan vaste spaties in de html. Zo leest een schermlezer de woorden los voor en slaat hij de
+   punt over (aria-hidden). Spatie van 0,2 em plus 0,15 em geeft dezelfde ruimte als eerst (0,35 em). */
+.middenpunt { color: var(--obsession-orange); padding: 0 0.15em; }
+.hoek { position: absolute; right: 0; bottom: 0; width: min(30vw, 420px); pointer-events: none; }
+
+/* Koppen en tekst */
+h2 { font-size: 31px; font-weight: 400; line-height: 1.25; }
+h3 { font-size: 20px; font-weight: 500; line-height: 1.35; }
+.lead { font-size: 20px; max-width: 30em; }
+
+/* Links: diepblauw of ivoor met een oranje onderstreping */
+main a, .voet a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--obsession-orange);
+  text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+main a:hover, .voet a:hover { text-decoration-thickness: 3px; }
+/* Links in de voet staan zonder streep. De oranje streep verschijnt alleen bij aanwijzen en bij focus, net als bij
+   het mailadres op Contact. */
+.voet a { text-decoration-line: none; }
+.voet a:hover, .voet a:focus-visible { text-decoration-line: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+/* De drie beloftes met de nummerbol, zonder toelichting. De uitwerking staat op aanpak.
+   Inleiding en beloftes staan onder elkaar, op dezelfde linkerlijn als het witte blok eronder. */
+.beloftes > div { margin-top: 32px; }
+.beloftes-kop { font-size: 20px; font-weight: 400; line-height: 1.5; }
+.beloften { list-style: none; padding: 0; margin-top: 24px; }
+.beloften li { display: flex; align-items: flex-start; font-size: 20px; }
+.beloften li + li { margin-top: 16px; }
+.beloften .nummerbol { margin-right: 16px; }
+.belofte { font-size: 20px; font-weight: 500; line-height: 30px; }
+
+/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met vier situaties. */
+.drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
+.drie p { margin-top: 12px; }
+.twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 96px; }
+.twee p { margin-top: 16px; max-width: 32em; }
+.situaties { margin-top: 48px; }
+.situaties p { margin-top: 12px; }
+/* Hoe we werken op Home in één kolom. */
+.werkwijze p { margin-top: 16px; max-width: 32em; }
+/* "Lees hoe we werken" is even groot als het mailadres in het slotblok: 20 px met 24 px erboven. Met alleen .verder
+   wint .werkwijze p het van de ruimte erboven. */
+.werkwijze .verder { margin-top: 24px; font-size: 20px; }
+
+/* Vervolgpagina's: effen diepblauw openingsvlak zonder hoekstrepen. Een merkstatement van twee zinnen breekt alleen
+   tussen de zinnen. */
+.held.effen { padding-bottom: 96px; }
+.zin { white-space: nowrap; }
+
+/* Aanpak: de stappen met de nummerbol (stappen in een vaste volgorde). Per stap staat wat 8WAI doet en wat jij doet,
+   met een legenda onder de kop. Wat 8WAI doet krijgt het gewone oranje opsommingsteken, wat jij doet een diepblauwe
+   punt. Vanaf elke bol loopt een lijn in oranje-tint-20. Vanaf 1100 px drie per rij, van 901 tot 1099 px twee per
+   rij, daaronder onder elkaar (zie 900 px). Elke stap deelt de rijen van de lijst (subgrid), zodat namen en punten in
+   een rij gelijk beginnen. De bol is 1,5 keer de stapnaam van 20 px. De oranje punt is 0,4 keer de letter en staat
+   midden op de kleine letters, zoals het opsommingsteken. De diepblauwe punt is even groot. */
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px; font-weight: 600; }
+.legenda span { padding-left: 1em; }
+/* De punten bij de rollen springen iets in, zodat hun midden precies onder het midden van de bol staat. De bol is 30
+   px breed, zijn midden ligt op 15 px. De punt schuift 1em terug en is 0,4em breed, dus zijn midden ligt 0,8em links
+   van de tekst. Ook een gewone opsomming (merkopsomming) springt iets in. Op de telefoon geldt dezelfde inspringing.
+   Bij stap 4 houdt een vaste spatie "een interview" bij elkaar, zodat er geen los woord op de laatste regel staat. */
+.stap-rollen > div { padding-left: calc(15px + 0.8em); }
+.legenda span::before, .stap-rollen > div::before {
+  content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin: 0 0.6em 0 -1em;
+  border-radius: 50%; vertical-align: middle;
+}
+.legenda-8wai::before, .rol-8wai::before { background: var(--obsession-orange); }
+.legenda-jij::before, .rol-jij::before { background: var(--intelligence-blue); }
+.stappen { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.stap { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; font-size: 20px; }
+.stap:nth-child(n+4) { margin-top: 48px; }
+.stap .nummerbol { display: flex; margin: 0; }
+.stap-naam { margin-top: 16px; font-weight: 500; line-height: 1.35; }
+.stap-extra { font-weight: 400; }
+.stap-rollen { margin: 12px 0 0; font-size: 16px; }
+.stap-rollen > div + div { margin-top: 6px; }
+.stap-rollen dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stap-rollen dd { display: inline; margin: 0; }
+/* De lijn loopt van elke bol tot de rand van zijn kolom, ook na de laatste stap van een rij, zodat alle tekst eronder
+   valt. Staat er rechts nog een stap in dezelfde rij, dan loopt de lijn door tot vlak voor de volgende bol. */
+.stap::after {
+  content: ""; position: absolute; top: calc(0.75em - 1px); left: calc(1.5em + 12px); right: 0;
+  height: 2px; background: var(--oranje-tint-20);
+}
+.stap:not(:last-child):not(:nth-child(3n))::after { right: -20px; }
+@media (max-width: 1099px) {
+  .stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stap:nth-child(n+3) { margin-top: 48px; }
+  .stappen .stap:nth-child(n)::after { right: 0; }
+  .stappen .stap:nth-child(odd):not(:last-child)::after { right: -20px; }
+}
+/* Na de stappen twee korte blokken in een eigen ivoren vlak, in hetzelfde raster als de stappen: links wat het van
+   jou vraagt, rechts hulp bij één onderdeel. Zo lijnen ze uit met de kolommen erboven. Beide blokken delen twee rijen
+   (subgrid), zodat de alinea's gelijk beginnen, ook als een kop over twee regels loopt. */
+.na-stappen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.na-stappen > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.na-stappen > div + div { grid-column: 2 / -1; }
+.na-stappen h3 { text-wrap: balance; }
+.na-stappen p { margin-top: 16px; max-width: 32em; }
+@media (max-width: 1099px) {
+  .na-stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Contact: hoe een samenwerking begint, in drie stappen met dezelfde bol, lijn en maten als op aanpak.
+   De uitleg per stap staat in 16 px, zoals de rollen op aanpak en de situaties op Home.
+   Van 901 tot 1099 px blijven de drie stappen naast elkaar, daaronder staan ze onder elkaar (zie 900 px).
+   De bedrijfsgegevens komen na de KvK-inschrijving bij de contactgegevens. */
+.inleiding { margin-top: 16px; }
+.stap-tekst { margin: 12px 0 0; max-width: 32em; font-size: 16px; text-wrap: pretty; }
+/* Contact: de contactgegevens staan in het blauwe slotblok, in de maten van het slotblok: kop 31 px en regels 20 px.
+   De regels staan dicht op elkaar, zoals een adres. */
+.contactgegevens { margin-top: 24px; font-style: normal; }
+.contactgegevens .contactregel { margin-top: 8px; }
+.contactgegevens .contactregel:first-child { margin-top: 0; }
+/* Elke regel van de contactgegevens begint met een oranje lijnicoon, zoals in de e-mailhandtekening. De iconen voor
+   8WAI (icoon-bedrijf.svg) en KvK (icoon-kvk.svg) volgen de stijl van het mailicoon: raster van 24, lijn van 2, ronde
+   uiteinden. Het icoon is even groot als de tekst, met een halve letter
+   ruimte. Net als in de handtekening staat er geen streep onder het mailadres. De oranje streep verschijnt bij
+   aanwijzen en bij focus. */
+.contactregel { display: flex; align-items: center; gap: 0.5em; }
+.contactregel img { flex: none; width: 1em; height: 1em; }
+.contactregel a { text-decoration-line: none; }
+.contactregel a:hover, .contactregel a:focus-visible { text-decoration-line: underline; }
+@media (min-width: 901px) and (max-width: 1099px) {
+  .stappen.stappen-kort { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stappen.stappen-kort .stap { margin-top: 0; }
+  .stappen.stappen-kort .stap:not(:last-child)::after { right: -20px; }
+}
+
+/* Over 8WAI: het persoonlijke verhaal in ivoor en de betekenis van de naam in wit. De woorden van de klant staan in
+   een quoteblok: het quoteteken links boven de eerste regel, 1,5 keer de lettergrootte van het citaat (38 px bij 25
+   px), het citaat in 25 px Light en wit, het blok over de volle tekstbreedte. De drie delen van de naam hebben een
+   groot label in 49 px Light, in het raster van de stappen op aanpak. Het verhaal staat in 20 px in een kolom van
+   ongeveer 65 tekens. */
+.verhaal p { margin-top: 16px; max-width: 32em; font-size: 20px; text-wrap: pretty; }
+.quoteblok { max-width: 640px; margin: 32px 0 0; padding: 32px 48px; background: var(--intelligence-blue); color: var(--wit); }
+.quoteteken { width: 38px; height: 38px; }
+.verhaal .quoteblok p { max-width: none; margin-top: 16px; font-size: 25px; font-weight: 300; line-height: 1.4; }
+.quoteblok + p { margin-top: 32px; }
+.naam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 40px 0 0; }
+.naam dt { font-size: 49px; font-weight: 300; line-height: 1.15; }
+.naam dd { margin: 12px 0 0; max-width: 20em; font-size: 20px; text-wrap: pretty; }
+
+/* Slotblok, onderaan elke pagina. Bescheiden: de kop een trede kleiner, het mailadres in de maat van de tekst en
+   weinig ruimte tussen het mailadres en de lijn van de voet. */
+.slot { padding-bottom: 56px; }
+.slot h2 { font-size: 31px; font-weight: 300; }
+.slot p { margin-top: 16px; font-size: 20px; max-width: 32em; }
+.slot .mail { margin-top: 24px; }
+/* Voet */
+.voet { color: var(--warm-ivory); font-size: 13px; }
+.voet-regels {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px;
+  padding: 24px 0 40px; border-top: 1px solid rgba(255, 245, 232, 0.2);
+}
+/* Het beeldmerk klein rechtsonder in de voet, naast de laatste regel. Op een smal scherm staat het op een eigen regel
+   in de hoek. Het midden van het beeldmerk ligt gelijk met het midden van de hoofdletters ernaast, 1 px hoger dan
+   midden op de regel. */
+/* Op een pagina zonder slotblok volgt de voet direct op een licht vlak. Dan geen lijn en evenveel ruimte
+   boven als onder. */
+.voet.zonder-slot .voet-regels { border-top: 0; padding-top: 40px; }
+.voet-beeldmerk { display: inline-block; position: relative; top: -1px; width: auto; height: 32px; margin-left: 24px; vertical-align: middle; }
+
+@media (max-width: 1200px) {
+  .binnen { padding-left: 64px; padding-right: 64px; }
+  h1 { font-size: 49px; }
+}
+@media (max-width: 900px) {
+  .drie, .twee { grid-template-columns: minmax(0, 1fr); }
+  .drie, .situaties { gap: 32px; }
+  /* Stappen onder elkaar: bol links, de lijn loopt van bol naar bol omlaag. */
+  .stappen { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .stappen .stap { grid-row: auto; grid-template-rows: none; grid-template-columns: 1.5em minmax(0, 1fr); column-gap: 16px; margin-top: 0; }
+  .stap .nummerbol { grid-column: 1; grid-row: 1 / span 2; }
+  .stap-naam, .stap-rollen, .stap-tekst { grid-column: 2; }
+  .stap-naam { margin-top: 0; line-height: 1.5; }
+  .stap-rollen, .stap-tekst { margin-top: 8px; }
+  .stappen .stap:nth-child(n):not(:last-child)::after {
+    content: ""; position: absolute; top: calc(1.5em + 8px); bottom: -24px; left: calc(0.75em - 1px);
+    right: auto; width: 2px; height: auto; background: var(--oranje-tint-20);
+  }
+  .stappen .stap:last-child::after { content: none; }
+  .na-stappen { grid-template-columns: minmax(0, 1fr); }
+  .na-stappen > div + div { grid-column: auto; margin-top: 48px; }
+  .naam { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+}
+@media (max-width: 760px) {
+  .binnen { padding-left: 24px; padding-right: 24px; }
+  .vlak { padding: 56px 0; }
+  .vlak.smal { padding: 40px 0; }
+  .kop { padding-top: 32px; gap: 12px 24px; }
+  .logo img { height: 32px; }
+  .menu { gap: 4px 20px; }
+  .held { padding: 56px 0 136px; }
+  .held.effen { padding-bottom: 56px; }
+  .verhaal p { font-size: 16px; }
+  .quoteblok { padding: 24px; }
+  .quoteteken { width: 30px; height: 30px; }
+  .verhaal .quoteblok p { margin-top: 12px; font-size: 20px; }
+  .naam dt { font-size: 39px; }
+  h1 { font-size: 39px; }
+  .wissel { display: block; }
+  .onderregel { font-size: 20px; }
+  h2 { font-size: 25px; }
+  .slot h2 { font-size: 25px; }
+  .slot { padding-bottom: 40px; }
+  .voet-regels p:last-child { flex-basis: 100%; }
+  .voet-beeldmerk { display: block; top: 0; margin: 16px 0 0 auto; }
+  .hoek { width: 150px; }
+}
+/* "Aanbestedingen." past op 39 px vanaf 350 px schermbreedte. Daaronder een trede kleiner. */
+@media (max-width: 359px) {
+  h1 { font-size: 31px; }
+}

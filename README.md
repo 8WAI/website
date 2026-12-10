@@ -2,7 +2,7 @@
 
 De website van 8WAI op https://www.8wai.nl.
 
-Gemaakt volgens de huisstijl van 8WAI (versie 1.12).
+Gemaakt volgens de huisstijl van 8WAI.
 
 ## Hoe het werkt
 
@@ -14,8 +14,14 @@ Gemaakt volgens de huisstijl van 8WAI (versie 1.12).
 
 ## Bestanden
 
-- index.html: de pagina, met de stijl en de typanimatie erin.
+- index.html: de homepage, met de typanimatie van het merkstatement.
+- aanpak, over en contact: de andere pagina's, elk met een eigen index.html.
 - 404.html: de pagina voor een adres dat niet bestaat.
-- assets: logo, hoekstrepen, Manrope, Kleuren.css en iconen.
+- assets/site.css: de opmaak van alle pagina's. Kleuren.css bevat de merkkleuren.
+- assets: verder het logo, het beeldmerk, de hoekstrepen, de iconen en het lettertype Manrope met de licentie.
 - favicon.ico en apple-touch-icon.png: de iconen voor de browser en de telefoon.
+- assets/deelafbeelding.png: het beeld dat LinkedIn, Teams en WhatsApp tonen bij een gedeelde link (1200 x 630).
+- robots.txt en sitemap.xml: voor zoekmachines.
 - CNAME en .nojekyll: instellingen voor GitHub Pages.
+
+De site plaatst geen cookies en laadt niets van andere servers.

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aanpak voor aanbestedingen · 8WAI</title>
+<meta name="description" content="Eerst denken, dan schrijven. Zo werkt 8WAI: van je bedrijfsprofiel tot de start van je opdracht.">
+<meta name="theme-color" content="#0A3556">
+<link rel="canonical" href="https://www.8wai.nl/aanpak/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.8wai.nl/aanpak/">
+<meta property="og:title" content="Aanpak voor aanbestedingen · 8WAI">
+<meta property="og:description" content="Eerst denken, dan schrijven. Van je bedrijfsprofiel tot de start van je opdracht.">
+<meta property="og:image" content="https://www.8wai.nl/assets/deelafbeelding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo van 8WAI met het merkstatement obsessie voor AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icoon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/Kleuren.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+
+<header class="blauw">
+  <div class="binnen kop">
+    <a class="logo" href="/"><img src="/assets/logo.svg" width="136" height="31" alt="8WAI, naar de homepage"></a>
+    <nav aria-label="Hoofdmenu">
+      <ul class="menu">
+        <li><a href="/aanpak/" aria-current="page">aanpak</a></li>
+        <li><a href="/over/">over 8WAI</a></li>
+        <li><a href="/contact/">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section class="held blauw effen">
+    <div class="binnen">
+      <h1><span class="verborgen">eerst denken. dan schrijven.</span><span aria-hidden="true"><span class="zin">eerst denken<span class="merkstatement-punt">.</span></span> <span class="zin" id="typ-eenmaal">dan schrijven<span class="merkstatement-punt">.</span></span></span></h1>
+      <script>
+        // Het tweede merkstatement wordt één keer getypt als de
+        // pagina opent. Zelfde regels als op Home: onregelmatig tempo, vaste ruimte en geen cursor. Binnen vijf
+        // seconden klaar, dus geen pauzeknop nodig (WCAG 2.2.2). Wie minder beweging wil, ziet meteen de hele kop.
+        (function () {
+          var deel = document.getElementById('typ-eenmaal');
+          if (!deel || !window.Promise) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var eind = deel.innerHTML;
+
+          // Elke tekst krijgt een getypt deel en een onzichtbare rest. De rest houdt de ruimte vast, zodat niets verspringt.
+          var knopen = [], stukken = [];
+          var loper = document.createTreeWalker(deel, NodeFilter.SHOW_TEXT);
+          while (loper.nextNode()) knopen.push(loper.currentNode);
+          knopen.forEach(function (t) {
+            var getypt = document.createElement('span');
+            var rest = document.createElement('span');
+            rest.style.visibility = 'hidden';
+            rest.textContent = t.data;
+            t.parentNode.insertBefore(getypt, t);
+            t.parentNode.replaceChild(rest, t);
+            stukken.push({ getypt: getypt, rest: rest, tekst: t.data });
+          });
+
+          function wacht(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+          function tussen(a, b) { return a + Math.random() * (b - a); }
+          function toets() {
+            var t = 55 + Math.random() * Math.random() * 280;
+            if (Math.random() < 0.15) t += tussen(180, 450);
+            return t;
+          }
+
+          // Alle toetsen vooraf, in het tempo van Home. De punt komt na een korte aarzeling.
+          // Samen nooit langer dan 2,8 seconden.
+          var stappen = [];
+          stukken.forEach(function (s) {
+            for (var m = 1; m <= s.tekst.length; m++) stappen.push({ s: s, m: m, t: stappen.length ? toets() : 0 });
+          });
+          stappen[stappen.length - 1].t += tussen(150, 300);
+          var totaal = stappen.reduce(function (a, x) { return a + x.t; }, 0);
+          if (totaal > 2800) stappen.forEach(function (x) { x.t = x.t * 2800 / totaal; });
+
+          async function typ() {
+            await wacht(tussen(700, 900));
+            for (var n = 0; n < stappen.length; n++) {
+              var x = stappen[n];
+              if (x.t) await wacht(x.t);
+              x.s.getypt.textContent = x.s.tekst.slice(0, x.m);
+              x.s.rest.textContent = x.s.tekst.slice(x.m);
+            }
+            deel.innerHTML = eind;
+          }
+
+          // Pas typen als het lettertype er is en de pagina in beeld is.
+          function start() { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(typ); }
+          if (document.visibilityState === 'hidden') {
+            document.addEventListener('visibilitychange', function zodra() {
+              if (document.visibilityState !== 'visible') return;
+              document.removeEventListener('visibilitychange', zodra);
+              start();
+            });
+          } else start();
+        })();
+      </script>
+      <p class="onderregel">aanbestedingen&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;strategie&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;AI</p>
+    </div>
+  </section>
+
+  <section class="vlak wit" aria-labelledby="kop-stappen">
+    <div class="binnen">
+      <h2 id="kop-stappen">Onze aanpak</h2>
+      <p class="legenda" aria-hidden="true"><span class="legenda-8wai">wat 8WAI doet</span><span class="legenda-jij">wat jij doet</span></p>
+      <ol class="stappen" role="list">
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">1</span>
+          <p class="stap-naam">je bedrijfsprofiel opstellen <span class="stap-extra">(eenmalig)</span></p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>stelt je profiel op</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>controleert en vult aan</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">2</span>
+          <p class="stap-naam">de uitvraag analyseren</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>doet meerdere analyses</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>hoeft niets te doen</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">3</span>
+          <p class="stap-naam">de hoofdstrategie bepalen</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>adviseert</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>maakt de keuze</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">4</span>
+          <p class="stap-naam">elke wens uitdiepen</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>doet meerdere analyses per&nbsp;wens</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>geeft input (ideeën, voorbeeldteksten of een&nbsp;interview)</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">5</span>
+          <p class="stap-naam">schrijven</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>schrijft alles uit</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>hoeft niets te doen</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">6</span>
+          <p class="stap-naam">aanscherpen</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>doet meerdere analyses, steeds&nbsp;opnieuw</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>leest mee en geeft feedback</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">7</span>
+          <p class="stap-naam">indienen</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>controleert alle stukken op geldigheid</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>dient in</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">8</span>
+          <p class="stap-naam">de uitslag beoordelen</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>analyseert de gunningsbrief en adviseert</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>bepaalt de vervolgstap</dd></div>
+          </dl>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">9</span>
+          <p class="stap-naam">direct starten</p>
+          <dl class="stap-rollen">
+            <div class="rol-8wai"><dt>8WAI</dt><dd>levert startdocumenten (zoals een implementatieplan of een SLA)</dd></div>
+            <div class="rol-jij"><dt>jij</dt><dd>start met de uitvoering</dd></div>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="vlak ivoor smal">
+    <div class="binnen">
+      <div class="na-stappen">
+        <div>
+          <h3>Wat vraagt het van jou?</h3>
+          <p>Zo min mogelijk. Bij elke keuze krijg je een onderbouwd advies, zodat jij alleen hoeft te kiezen. Hoeveel tijd het kost, hangt af van de omvang en complexiteit van de aanbesteding.</p>
+        </div>
+        <div>
+          <h3>Hulp bij één onderdeel of een specifieke vraag?</h3>
+          <p>Sommige onderdelen kunnen ook los. Denk&nbsp;aan een analyse, een strategie, een review van je eigen tekst of een beoordeling van de&nbsp;uitslag.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vlak blauw slot" aria-labelledby="kop-demo">
+    <div class="binnen">
+      <h2 id="kop-demo">Benieuwd hoe het&nbsp;werkt?</h2>
+      <p>Vraag een demo aan. Dan laten we je zien hoe 8WAI een aanbesteding&nbsp;aanpakt.</p>
+      <p class="mail"><a href="mailto:aanbestedingen@8wai.nl?subject=Demo%20aanvragen">aanbestedingen@8WAI.nl</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="voet">
+  <div class="binnen">
+    <div class="voet-regels">
+      <!-- Na de KvK-inschrijving wordt de eerste regel: 8WAI B.V. · KvK … · Amsterdam -->
+      <p>8WAI&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;Amsterdam</p>
+      <p>deze site gebruikt geen cookies<img class="voet-beeldmerk" src="/assets/beeldmerk.svg" width="43" height="32" alt=""></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

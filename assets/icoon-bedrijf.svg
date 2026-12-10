@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- VOORSTEL, nog niet in de huisstijl (besluit 10 december): lijnicoon voor de bedrijfsnaam, in de stijl van de iconen uit de e-mailhandtekening:
+       raster van 24, lijn van 2, ronde uiteinden, binnen 2 tot 22, Obsession Orange. -->
+  <path d="M3 21h18"/>
+  <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+  <path d="M9 7h1M14 7h1M9 11h1M14 11h1"/>
+  <path d="M10 21v-4h4v4"/>
+</svg>

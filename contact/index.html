@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · 8WAI</title>
+<meta name="description" content="Zo begint een samenwerking met 8WAI. Mail je vraag of de aanbesteding waar je mee bezig bent.">
+<meta name="theme-color" content="#0A3556">
+<link rel="canonical" href="https://www.8wai.nl/contact/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.8wai.nl/contact/">
+<meta property="og:title" content="Contact · 8WAI">
+<meta property="og:description" content="Zo begint een samenwerking met 8WAI. Mail je vraag of de aanbesteding waar je mee bezig bent.">
+<meta property="og:image" content="https://www.8wai.nl/assets/deelafbeelding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo van 8WAI met het merkstatement obsessie voor AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icoon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/Kleuren.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+
+<header class="blauw">
+  <div class="binnen kop">
+    <a class="logo" href="/"><img src="/assets/logo.svg" width="136" height="31" alt="8WAI, naar de homepage"></a>
+    <nav aria-label="Hoofdmenu">
+      <ul class="menu">
+        <li><a href="/aanpak/">aanpak</a></li>
+        <li><a href="/over/">over 8WAI</a></li>
+        <li><a href="/contact/" aria-current="page">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section class="held blauw effen met-pauze">
+    <div class="binnen">
+      <h1><span class="verborgen">werken met volle aandacht.</span><span aria-hidden="true">werken met <span id="typ-wissel">volle&nbsp;aandacht<span class="merkstatement-punt">.</span></span></span></h1>
+      <script>
+        // 'werken met' blijft staan. Daarachter wisselen
+        // 'volle aandacht.' en '8WAI.' elkaar steeds af, net als 'I' en 'anbestedingen' op Home. Zelfde regels:
+        // elke formulering staat vier tot vijf seconden, onregelmatig tempo, vaste ruimte, geen cursor en geen flip.
+        // Wissen begint bij de punt en typen eindigt met de punt. De pauzeknop werkt zoals op Home (WCAG 2.2.2).
+        // Wie minder beweging wil of geen JavaScript heeft, ziet alleen 'werken met volle aandacht.'
+        (function () {
+          var deel = document.getElementById('typ-wissel');
+          if (!deel || !window.Promise) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var woorden = ['volle\u00a0aandacht', '8WAI'];
+          var i = 0;
+
+          // De langste formulering staat onzichtbaar en houdt de ruimte vast. De zichtbare tekst ligt er precies overheen.
+          var vast = deel.innerHTML;
+          deel.style.display = 'inline-block';
+          deel.style.position = 'relative';
+          var ruimte = document.createElement('span');
+          ruimte.style.visibility = 'hidden';
+          ruimte.innerHTML = vast;
+          var laag = document.createElement('span');
+          laag.style.cssText = 'position: absolute; left: 0; top: 0; white-space: nowrap;';
+          var tekst = document.createTextNode(woorden[0]);
+          var punt = document.createElement('span');
+          punt.className = 'merkstatement-punt';
+          punt.textContent = '.';
+          laag.appendChild(tekst);
+          laag.appendChild(punt);
+          deel.textContent = '';
+          deel.appendChild(ruimte);
+          deel.appendChild(laag);
+
+          // Elke klik op de pauzeknop verhoogt de beurt. Een lus van een eerdere beurt stopt bij haar volgende stap.
+          // De knop staat verderop in de pagina, dus hij wordt gekoppeld zodra de hele pagina gelezen is.
+          var beurt = 0;
+          var gepauzeerd = false;
+          function koppelKnop() {
+            var knop = document.querySelector('.pauzeknop');
+            if (!knop) return;
+            knop.hidden = false;
+            knop.addEventListener('click', function () {
+              gepauzeerd = !gepauzeerd;
+              beurt++;
+              knop.classList.toggle('gepauzeerd', gepauzeerd);
+              knop.querySelector('.verborgen').textContent = gepauzeerd ? 'Animatie afspelen' : 'Animatie pauzeren';
+              if (gepauzeerd) {
+                tekst.data = woorden[i];
+                punt.textContent = '.';
+              } else lus(beurt);
+            });
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', koppelKnop);
+          else koppelKnop();
+
+          function wacht(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+          function tussen(a, b) { return a + Math.random() * (b - a); }
+          function toets() {
+            var t = 55 + Math.random() * Math.random() * 280;
+            if (Math.random() < 0.15) t += tussen(180, 450);
+            return t;
+          }
+
+          async function lus(mijn) {
+            for (;;) {
+              await wacht(tussen(4000, 5000));
+              if (mijn !== beurt) return;
+              // Wissen gaat als een ingedrukte backspace: eerst de punt, even wachten, dan de letters snel achter elkaar.
+              punt.textContent = '';
+              await wacht(tussen(250, 400));
+              if (mijn !== beurt) return;
+              var oud = woorden[i];
+              for (var n = oud.length - 1; n >= 0; n--) {
+                tekst.data = oud.slice(0, n);
+                await wacht(tussen(30, 60));
+                if (mijn !== beurt) return;
+              }
+              await wacht(tussen(400, 900));
+              if (mijn !== beurt) return;
+              i = (i + 1) % woorden.length;
+              var nieuw = woorden[i];
+              for (var m = 1; m <= nieuw.length; m++) {
+                tekst.data = nieuw.slice(0, m);
+                await wacht(toets());
+                if (mijn !== beurt) return;
+              }
+              punt.textContent = '.';
+            }
+          }
+          lus(beurt);
+        })();
+      </script>
+      <p class="onderregel">aanbestedingen&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;strategie&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;AI</p>
+    </div>
+    <div class="binnen pauzerij">
+      <button class="pauzeknop" type="button" hidden>
+        <svg class="icoon-pauze" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M10 9v6M14 9v6"/></svg>
+        <svg class="icoon-afspelen" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
+        <span class="verborgen">Animatie pauzeren</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="vlak ivoor" aria-labelledby="kop-samenwerking">
+    <div class="binnen">
+      <h2 id="kop-samenwerking">Zo begint een&nbsp;samenwerking</h2>
+      <p class="lead inleiding">Volle aandacht kun je niet aan iedereen tegelijk geven. Daarom werkt 8WAI voor een klein aantal opdrachtgevers, meestal via een persoonlijke aanbeveling. Elke nieuwe vraag bekijken we kritisch. Pas als we allebei overtuigd zijn, gaan we aan de&nbsp;slag.</p>
+      <ol class="stappen stappen-kort" role="list">
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">1</span>
+          <p class="stap-naam">je mailt je vraag</p>
+          <p class="stap-tekst">Stuur ons een mailtje en vertel in een paar zinnen waar je hulp bij zoekt. Gaat het om een lopende aanbesteding, voeg dan een link&nbsp;toe.</p>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">2</span>
+          <p class="stap-naam">we maken kennis</p>
+          <p class="stap-tekst">In een eerste gesprek kijken we samen naar de aanbesteding en wat 8WAI voor je kan&nbsp;doen.</p>
+        </li>
+        <li class="stap">
+          <span class="nummerbol" aria-hidden="true">3</span>
+          <p class="stap-naam">je krijgt een voorstel</p>
+          <p class="stap-tekst">Daarin staat wat 8WAI doet, wat jij doet en wat het&nbsp;kost.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="vlak blauw slot optisch-midden" aria-labelledby="kop-contactgegevens">
+    <div class="binnen">
+      <h2 id="kop-contactgegevens">Contactgegevens</h2>
+      <address class="contactgegevens">
+        <p class="contactregel"><img src="/assets/icoon-bedrijf.svg" width="20" height="20" alt="">8WAI</p>
+        <p class="contactregel"><img src="/assets/icoon-mail.png" width="20" height="20" alt=""><a href="mailto:aanbestedingen@8wai.nl">aanbestedingen@8WAI.nl</a></p>
+        <!-- Het KvK-nummer komt na de inschrijving achter KvK. -->
+        <p class="contactregel"><img src="/assets/icoon-kvk.svg" width="20" height="20" alt="">KvK</p>
+      </address>
+    </div>
+  </section>
+
+</main>
+
+<footer class="voet">
+  <div class="binnen">
+    <div class="voet-regels">
+      <!-- Na de KvK-inschrijving wordt de eerste regel: 8WAI B.V. · KvK … · Amsterdam -->
+      <p>8WAI&nbsp;<span class="middenpunt" aria-hidden="true">·</span>&nbsp;Amsterdam</p>
+      <p>deze site gebruikt geen cookies<img class="voet-beeldmerk" src="/assets/beeldmerk.svg" width="43" height="32" alt=""></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
