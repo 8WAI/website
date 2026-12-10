@@ -222,14 +222,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 }
 
 /* Over 8WAI: het persoonlijke verhaal in ivoor en de betekenis van de naam in wit. De woorden van de klant staan in
-   een quoteblok: het quoteteken links boven de eerste regel, 1,5 keer de lettergrootte van het citaat (38 px bij 25
-   px), het citaat in 25 px Light en wit, het blok over de volle tekstbreedte. De drie delen van de naam hebben een
-   groot label in 49 px Light, in het raster van de stappen op aanpak. Het verhaal staat in 20 px in een kolom van
-   ongeveer 65 tekens. */
+   een quoteblok: het citaat in 25 px Light en wit, het blok over de volle tekstbreedte. Het beginteken hangt links
+   naast de eerste regel, 0,18 keer de lettergrootte voor de tekst, zodat het citaat op de linkerlijn blijft. Het
+   eindteken staat 0,14 keer de lettergrootte achter het laatste woord en gaat daar nooit van los. Beide tekens zijn
+   0,6 keer de lettergrootte hoog. De bovenkant van het eindteken staat gelijk met de hoofdletters (0,72 em in
+   Manrope), het beginteken 0,18 em hoger, zodat de punten van beide tekens even hoog staan. De drie delen van de
+   naam hebben een groot label in 49 px Light, in het raster van de stappen op aanpak. Het verhaal staat in 20 px
+   in een kolom van ongeveer 65 tekens. */
 .verhaal p { margin-top: 16px; max-width: 32em; font-size: 20px; text-wrap: pretty; }
 .quoteblok { max-width: 640px; margin: 32px 0 0; padding: 32px 48px; background: var(--intelligence-blue); color: var(--wit); }
-.quoteteken { width: 38px; height: 38px; }
-.verhaal .quoteblok p { max-width: none; margin-top: 16px; font-size: 25px; font-weight: 300; line-height: 1.4; }
+.verhaal .quoteblok p { max-width: none; margin-top: 0; font-size: 25px; font-weight: 300; line-height: 1.4; }
+.quote-begin, .quote-eind { display: inline-block; width: auto; height: 0.6em; }
+.quote-begin { margin: 0 0.18em 0 -1.151em; vertical-align: 0.3em; }
+.quote-eind { margin-left: 0.14em; vertical-align: 0.12em; }
+.quote-slot { white-space: nowrap; }
 .quoteblok + p { margin-top: 32px; }
 .naam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 40px 0 0; }
 .naam dt { font-size: 49px; font-weight: 300; line-height: 1.15; }
@@ -288,9 +294,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   .held { padding: 56px 0 136px; }
   .held.effen { padding-bottom: 56px; }
   .verhaal p { font-size: 16px; }
-  .quoteblok { padding: 24px; }
-  .quoteteken { width: 30px; height: 30px; }
-  .verhaal .quoteblok p { margin-top: 12px; font-size: 20px; }
+  .quoteblok { padding: 24px 24px 24px 44px; }
+  .verhaal .quoteblok p { font-size: 20px; }
   .naam dt { font-size: 39px; }
   h1 { font-size: 39px; }
   .wissel { display: block; }
