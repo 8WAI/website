@@ -123,9 +123,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .beloften .nummerbol { margin-right: 16px; }
 .belofte { font-size: 20px; font-weight: 500; line-height: 30px; }
 
-/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met zes situaties: eerst vier van beginner naar
-   gevorderd, dan twee over tijd (spoed en geen tijd). Een kop van twee regels breekt in twee ongeveer even lange
-   regels, net als de koppen na de stappen op aanpak. */
+/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met zes situaties. Een kop van twee regels breekt
+   in twee ongeveer even lange regels, net als de koppen na de stappen op aanpak. */
 .drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
 .drie p { margin-top: 12px; }
 .twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 96px; }
