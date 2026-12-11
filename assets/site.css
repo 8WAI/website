@@ -1,4 +1,4 @@
-/* 8WAI website · gedeelde stijl voor alle pagina's · huisstijl 1.18
+/* 8WAI website · gedeelde stijl voor alle pagina's · huisstijl 1.20
    Maten uit de letterschaal voor scherm: 13, 16, 20, 25, 31, 39, 49 en 61 px.
    Kleuren, de oranje punt en de nummerbol komen uit Kleuren.css. */
 
@@ -123,8 +123,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .beloften .nummerbol { margin-right: 16px; }
 .belofte { font-size: 20px; font-weight: 500; line-height: 30px; }
 
-/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met vier situaties, van beginner naar gevorderd. Een
-   kop van twee regels breekt in twee ongeveer even lange regels, net als de koppen na de stappen op aanpak. */
+/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met zes situaties: eerst vier van beginner naar
+   gevorderd, dan twee over tijd (spoed en geen tijd). Een kop van twee regels breekt in twee ongeveer even lange
+   regels, net als de koppen na de stappen op aanpak. */
 .drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
 .drie p { margin-top: 12px; }
 .twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 96px; }
