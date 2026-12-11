@@ -71,8 +71,8 @@
           function wacht(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
           function tussen(a, b) { return a + Math.random() * (b - a); }
           function toets() {
-            var t = 55 + Math.random() * Math.random() * 280;
-            if (Math.random() < 0.15) t += tussen(180, 450);
+            var t = 35 + Math.random() * Math.random() * 160;
+            if (Math.random() < 0.1) t += tussen(100, 250);
             return t;
           }
 
@@ -82,7 +82,7 @@
           stukken.forEach(function (s) {
             for (var m = 1; m <= s.tekst.length; m++) stappen.push({ s: s, m: m, t: stappen.length ? toets() : 0 });
           });
-          stappen[stappen.length - 1].t += tussen(150, 300);
+          stappen[stappen.length - 1].t += tussen(100, 200);
           var totaal = stappen.reduce(function (a, x) { return a + x.t; }, 0);
           if (totaal > 2800) stappen.forEach(function (x) { x.t = x.t * 2800 / totaal; });
 

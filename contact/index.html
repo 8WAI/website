@@ -46,8 +46,9 @@
       <h1><span class="verborgen">werken met volle aandacht.</span><span aria-hidden="true">werken met <span id="typ-wissel">volle&nbsp;aandacht<span class="merkstatement-punt">.</span></span></span></h1>
       <script>
         // 'werken met' blijft staan. Daarachter wisselen
-        // 'volle aandacht.' en '8WAI.' elkaar steeds af, net als 'I' en 'anbestedingen' op Home. Zelfde regels:
-        // elke formulering staat vier tot vijf seconden, onregelmatig tempo, vaste ruimte, geen cursor en geen flip.
+        // 'volle aandacht.' en '8WAI.' elkaar steeds af, net als 'I' en 'anbestedingen' op Home. Zelfde regels en
+        // tempo: de eerste wissel na anderhalf tot twee seconden, daarna staat elke formulering tweeënhalf tot
+        // drieënhalf seconden. Onregelmatig tempo, vaste ruimte, geen cursor en geen flip.
         // Wissen begint bij de punt en typen eindigt met de punt. De pauzeknop werkt zoals op Home (WCAG 2.2.2).
         // Wie minder beweging wil of geen JavaScript heeft, ziet alleen 'werken met volle aandacht.'
         (function () {
@@ -101,26 +102,26 @@
           function wacht(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
           function tussen(a, b) { return a + Math.random() * (b - a); }
           function toets() {
-            var t = 55 + Math.random() * Math.random() * 280;
-            if (Math.random() < 0.15) t += tussen(180, 450);
+            var t = 35 + Math.random() * Math.random() * 160;
+            if (Math.random() < 0.1) t += tussen(100, 250);
             return t;
           }
 
           async function lus(mijn) {
-            for (;;) {
-              await wacht(tussen(4000, 5000));
+            for (var eerste = true; ; eerste = false) {
+              await wacht(eerste ? tussen(1500, 2000) : tussen(2500, 3500));
               if (mijn !== beurt) return;
               // Wissen gaat als een ingedrukte backspace: eerst de punt, even wachten, dan de letters snel achter elkaar.
               punt.textContent = '';
-              await wacht(tussen(250, 400));
+              await wacht(tussen(150, 250));
               if (mijn !== beurt) return;
               var oud = woorden[i];
               for (var n = oud.length - 1; n >= 0; n--) {
                 tekst.data = oud.slice(0, n);
-                await wacht(tussen(30, 60));
+                await wacht(tussen(20, 40));
                 if (mijn !== beurt) return;
               }
-              await wacht(tussen(400, 900));
+              await wacht(tussen(250, 500));
               if (mijn !== beurt) return;
               i = (i + 1) % woorden.length;
               var nieuw = woorden[i];
