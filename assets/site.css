@@ -249,15 +249,16 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 /* Voet */
 .voet { color: var(--warm-ivory); font-size: 13px; }
 .voet-regels {
+  --voet-boven: 24px;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px;
-  padding: 24px 0 40px; border-top: 1px solid rgba(255, 245, 232, 0.2);
+  padding: var(--voet-boven) 0 40px; border-top: 1px solid rgba(255, 245, 232, 0.2);
 }
-/* Het beeldmerk klein rechtsonder in de voet, naast de laatste regel. Op een smal scherm staat het op een eigen regel
-   in de hoek. Het midden van het beeldmerk ligt gelijk met het midden van de hoofdletters ernaast, 1 px hoger dan
-   midden op de regel. */
+/* Het beeldmerk klein rechtsonder in de voet, naast de laatste regel. Op de telefoon staat het rechts op dezelfde
+   hoogte als de eerste regel. Het midden van het beeldmerk ligt gelijk met het midden van de hoofdletters ernaast,
+   1 px hoger dan midden op de regel. */
 /* Op een pagina zonder slotblok volgt de voet direct op een licht vlak. Dan geen lijn en evenveel ruimte
    boven als onder. */
-.voet.zonder-slot .voet-regels { border-top: 0; padding-top: 40px; }
+.voet.zonder-slot .voet-regels { border-top: 0; --voet-boven: 40px; }
 .voet-beeldmerk { display: inline-block; position: relative; top: -1px; width: auto; height: 32px; margin-left: 24px; vertical-align: middle; }
 
 @media (max-width: 1200px) {
@@ -302,8 +303,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   h2 { font-size: 25px; }
   .slot h2 { font-size: 25px; }
   .slot { padding-bottom: 40px; }
+  .voet-regels { position: relative; }
+  .voet-regels p:first-child { padding-right: 67px; }
   .voet-regels p:last-child { flex-basis: 100%; }
-  .voet-beeldmerk { display: block; top: 0; margin: 16px 0 0 auto; }
+  .voet-beeldmerk { position: absolute; right: 0; top: calc(var(--voet-boven) - 6.5px); margin: 0; }
   .hoek { width: 150px; }
 }
 /* "Aanbestedingen." past op 39 px vanaf 350 px schermbreedte. Daaronder een trede kleiner. */
