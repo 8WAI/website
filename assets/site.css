@@ -123,12 +123,14 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .beloften .nummerbol { margin-right: 16px; }
 .belofte { font-size: 20px; font-weight: 500; line-height: 30px; }
 
-/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met vier situaties. */
+/* Drie en twee kolommen. Voor wie staat op Home in twee kolommen met vier situaties, van beginner naar gevorderd. Een
+   kop van twee regels breekt in twee ongeveer even lange regels, net als de koppen na de stappen op aanpak. */
 .drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
 .drie p { margin-top: 12px; }
 .twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 96px; }
 .twee p { margin-top: 16px; max-width: 32em; }
 .situaties { margin-top: 48px; }
+.situaties h3 { text-wrap: balance; }
 .situaties p { margin-top: 12px; }
 /* Hoe we werken op Home in één kolom. */
 .werkwijze p { margin-top: 16px; max-width: 32em; }
@@ -141,35 +143,32 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .held.effen { padding-bottom: 96px; }
 .zin { white-space: nowrap; }
 
-/* Aanpak: de stappen met de nummerbol (stappen in een vaste volgorde). Per stap staat wat 8WAI doet en wat jij doet,
-   met een legenda onder de kop. Wat 8WAI doet krijgt het gewone oranje opsommingsteken, wat jij doet een diepblauwe
-   punt. Vanaf elke bol loopt een lijn in oranje-tint-20. Vanaf 1100 px drie per rij, van 901 tot 1099 px twee per
+/* Aanpak: de stappen met de nummerbol (stappen in een vaste volgorde). Per stap staat wat 8WAI doet en wat jij doet.
+   Elke regel begint met wie het doet, zodat er geen legenda nodig is. Wat 8WAI doet krijgt het gewone oranje
+   opsommingsteken, wat jij doet een diepblauwe punt. De stappen staan 48 px onder de kop, net als de situaties op
+   Home. Vanaf elke bol loopt een lijn in oranje-tint-20. Vanaf 1100 px drie per rij, van 901 tot 1099 px twee per
    rij, daaronder onder elkaar (zie 900 px). Elke stap deelt de rijen van de lijst (subgrid), zodat namen en punten in
    een rij gelijk beginnen. De bol is 1,5 keer de stapnaam van 20 px. De oranje punt is 0,4 keer de letter en staat
    midden op de kleine letters, zoals het opsommingsteken. De diepblauwe punt is even groot. */
-.legenda { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px; font-weight: 600; }
-.legenda span { padding-left: 1em; }
 /* De punten bij de rollen springen iets in, zodat hun midden precies onder het midden van de bol staat. De bol is 30
    px breed, zijn midden ligt op 15 px. De punt schuift 1em terug en is 0,4em breed, dus zijn midden ligt 0,8em links
    van de tekst. Ook een gewone opsomming (merkopsomming) springt iets in. Op de telefoon geldt dezelfde inspringing.
    Bij stap 4 houdt een vaste spatie "een interview" bij elkaar, zodat er geen los woord op de laatste regel staat. */
-.stap-rollen > div { padding-left: calc(15px + 0.8em); }
-.legenda span::before, .stap-rollen > div::before {
+.stap-rollen > p { padding-left: calc(15px + 0.8em); }
+.stap-rollen > p::before {
   content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin: 0 0.6em 0 -1em;
   border-radius: 50%; vertical-align: middle;
 }
-.legenda-8wai::before, .rol-8wai::before { background: var(--obsession-orange); }
-.legenda-jij::before, .rol-jij::before { background: var(--intelligence-blue); }
-.stappen { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.rol-8wai::before { background: var(--obsession-orange); }
+.rol-jij::before { background: var(--intelligence-blue); }
+.stappen { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
 .stap { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; font-size: 20px; }
 .stap:nth-child(n+4) { margin-top: 48px; }
 .stap .nummerbol { display: flex; margin: 0; }
 .stap-naam { margin-top: 16px; font-weight: 500; line-height: 1.35; }
 .stap-extra { font-weight: 400; }
 .stap-rollen { margin: 12px 0 0; font-size: 16px; }
-.stap-rollen > div + div { margin-top: 6px; }
-.stap-rollen dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.stap-rollen dd { display: inline; margin: 0; }
+.stap-rollen > p + p { margin-top: 6px; }
 /* De lijn loopt van elke bol tot de rand van zijn kolom, ook na de laatste stap van een rij, zodat alle tekst eronder
    valt. Staat er rechts nog een stap in dezelfde rij, dan loopt de lijn door tot vlak voor de volgende bol. */
 .stap::after {

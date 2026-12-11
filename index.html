@@ -89,20 +89,20 @@
       <h2 id="kop-voor-wie">Voor wie 8WAI werkt</h2>
       <div class="twee situaties">
         <div>
-          <h3>de uitvraag is groot en complex</h3>
-          <p>Honderden pagina’s, veel eisen en weinig tijd. Je weet niet waar je moet beginnen. 8WAI analyseert alle stukken en geeft je richting en strategie.</p>
+          <h3>je hebt nog nooit&nbsp;ingeschreven</h3>
+          <p>Je belangrijkste klant gaat aanbesteden. Die wil je niet kwijt. Dan moet het in één keer&nbsp;goed.</p>
         </div>
         <div>
-          <h3>je hebt geen eigen tenderteam</h3>
-          <p>Je bent goed in je vak. Toch laat je inschrijving dat niet altijd zien. 8WAI wordt je tenderteam.</p>
+          <h3>je schrijft in, maar zonder eigen&nbsp;tenderteam</h3>
+          <p>Je bent goed in je vak. Toch laat je inschrijving dat niet altijd zien. 8WAI wordt je&nbsp;tenderteam.</p>
         </div>
         <div>
-          <h3>je hebt een tenderteam</h3>
-          <p>Aanbesteden is niet nieuw voor je. AI wel. 8WAI adviseert en helpt je team om AI slim in te zetten. Zo blijf je vooroplopen.</p>
+          <h3>je hebt een tenderteam, maar nog geen&nbsp;AI</h3>
+          <p>Aanbesteden is niet nieuw voor je. 8WAI adviseert en helpt je team om AI slim in te zetten. Zo blijf je&nbsp;vooroplopen.</p>
         </div>
         <div>
-          <h3>je belangrijkste klant gaat aanbesteden</h3>
-          <p>Je hebt nog nooit ingeschreven. Toch wil je deze klant niet kwijt. Dan moet het in één keer goed.</p>
+          <h3>je hebt ervaring, maar deze uitvraag is groot en&nbsp;complex</h3>
+          <p>Honderden pagina’s, veel eisen en weinig tijd. 8WAI analyseert alle stukken en geeft je richting en&nbsp;strategie.</p>
         </div>
       </div>
     </div>
@@ -138,7 +138,8 @@
 <script>
   // 'obsessie voor A' blijft staan. Alleen de I of 'anbestedingen' verdwijnt
   // en wordt opnieuw getypt, in een onregelmatig tempo alsof iemand het typt.
-  // Elke formulering blijft vier tot vijf seconden staan. Geen cursor, geen flipanimatie.
+  // De eerste wissel begint na anderhalf tot twee seconden, zodat ook wie meteen verder scrolt hem ziet.
+  // Daarna blijft elke formulering tweeënhalf tot drieënhalf seconden staan. Geen cursor, geen flipanimatie.
   // De pauzeknop zet de animatie stil op een volledige formulering en start haar weer.
   (function () {
     var typ = document.getElementById('typ');
@@ -181,23 +182,23 @@
 
     // Tijd tot de volgende toets: meestal vlot, soms trager, af en toe een korte aarzeling.
     function toets() {
-      var t = 55 + Math.random() * Math.random() * 280;
-      if (Math.random() < 0.15) t += tussen(180, 450);
+      var t = 35 + Math.random() * Math.random() * 160;
+      if (Math.random() < 0.1) t += tussen(100, 250);
       return t;
     }
 
     async function lus(mijn) {
-      for (;;) {
-        await wacht(tussen(4000, 5000));
+      for (var eerste = true; ; eerste = false) {
+        await wacht(eerste ? tussen(1500, 2000) : tussen(2500, 3500));
         if (mijn !== beurt) return;
         // Wissen gaat als een ingedrukte backspace: eerst één letter, even wachten, dan snel achter elkaar.
         var oud = woorden[i];
         for (var n = oud.length - 1; n >= 0; n--) {
           typ.textContent = oud.slice(0, n);
-          await wacht(n === oud.length - 1 ? tussen(250, 400) : tussen(30, 60));
+          await wacht(n === oud.length - 1 ? tussen(150, 250) : tussen(20, 40));
           if (mijn !== beurt) return;
         }
-        await wacht(tussen(400, 900));
+        await wacht(tussen(250, 500));
         if (mijn !== beurt) return;
         i = (i + 1) % woorden.length;
         var nieuw = woorden[i];
