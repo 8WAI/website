@@ -236,6 +236,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .quote-eind { margin-left: 0.14em; vertical-align: 0.12em; }
 .quote-slot { white-space: nowrap; }
 .quoteblok + p { margin-top: 32px; }
+.naam-uitspraak { margin-top: 16px; }
 .naam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 40px 0 0; }
 .naam dt { font-size: 49px; font-weight: 300; line-height: 1.15; }
 .naam dd { margin: 12px 0 0; max-width: 20em; font-size: 20px; text-wrap: pretty; }

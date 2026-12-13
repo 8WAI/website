@@ -27,12 +27,31 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "8WAI",
-  "url": "https://www.8wai.nl/",
-  "logo": "https://www.8wai.nl/assets/icoon-512.png",
-  "email": "aanbestedingen@8wai.nl",
-  "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.8wai.nl/#organisatie",
+      "name": "8WAI",
+      "alternateName": "eight way",
+      "url": "https://www.8wai.nl/",
+      "logo": "https://www.8wai.nl/assets/icoon-512.png",
+      "image": "https://www.8wai.nl/assets/deelafbeelding.png",
+      "description": "8WAI helpt organisaties om aanbestedingen te winnen. Met een eigen team van AI-agents: betere inschrijvingen, sneller een sterke tekst en minder inspanning van jou.",
+      "slogan": "obsessie voor AI.",
+      "knowsAbout": ["aanbestedingen", "inschrijven op aanbestedingen", "tenderstrategie", "AI bij aanbestedingen"],
+      "areaServed": { "@type": "Country", "name": "Nederland" },
+      "email": "aanbestedingen@8wai.nl",
+      "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.8wai.nl/#website",
+      "name": "8WAI",
+      "url": "https://www.8wai.nl/",
+      "inLanguage": "nl-NL",
+      "publisher": { "@id": "https://www.8wai.nl/#organisatie" }
+    }
+  ]
 }
 </script>
 </head>
